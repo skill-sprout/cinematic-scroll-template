@@ -1,20 +1,278 @@
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Georgia,'Times New Roman',serif;background:#faf7f2;color:#141414;line-height:1.6}
-.progress{position:fixed;top:0;left:0;height:4px;background:#c8a24a;width:0;z-index:10}
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:2rem;max-width:900px;margin:0 auto}
-.kicker{font-family:system-ui,sans-serif;letter-spacing:.25em;font-size:.8rem;color:#8a6d1f}
-.hero h1{font-size:clamp(3rem,9vw,6.5rem);line-height:.95;margin:1rem 0}
-.lede{font-size:1.25rem;max-width:560px;color:#444}
-.scroll-hint{margin-top:3rem;font-family:system-ui,sans-serif;letter-spacing:.2em;font-size:.8rem;color:#888;animation:bob 2s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(6px)}}
-.panel{min-height:80vh;display:flex;flex-direction:column;justify-content:center;padding:4rem 2rem;max-width:900px;margin:0 auto;opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
-.panel.visible{opacity:1;transform:none}
-.panel.dark{background:#141414;color:#faf7f2;max-width:none}
-.panel.dark>*{max-width:900px;margin-left:auto;margin-right:auto;width:100%}
-.num{font-family:system-ui,sans-serif;font-size:.85rem;letter-spacing:.3em;color:#c8a24a}
-.panel h2{font-size:clamp(2rem,5vw,3.5rem);line-height:1.05;margin:.75rem 0 1rem}
-.panel p{max-width:560px;font-size:1.15rem}
-.panel.cta{align-items:flex-start}
-.button{display:inline-block;margin-top:2rem;padding:1rem 2rem;background:#141414;color:#faf7f2;text-decoration:none;font-family:system-ui,sans-serif;font-weight:600;border-radius:999px}
-footer{padding:2rem;text-align:center;color:#888;font-family:system-ui,sans-serif;font-size:.9rem}
-@media (prefers-reduced-motion:reduce){.panel{transition:none;opacity:1;transform:none}.scroll-hint{animation:none}}
+/* Cinematic Scroll Template — Loop & Lumen
+   Plain CSS, no frameworks, no external fonts or images.
+   System serif for headlines, system sans for everything else.
+   Accent: warm gold (#c8a24a). Change --accent to recolour the template. */
+
+:root {
+  --bg: #faf7f2;
+  --ink: #141414;
+  --muted: #555;
+  --soft: #888;
+  --dark: #141414;
+  --dark-ink: #faf7f2;
+  --accent: #c8a24a;
+  --accent-dark: #8a6d1f;
+  --line: #e3ddd2;
+  --max: 900px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+/* Reading progress bar */
+.progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 4px;
+  width: 0;
+  background: var(--accent);
+  z-index: 20;
+}
+
+/* Sticky navigation */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.9rem 2rem;
+  background: rgba(250, 247, 242, 0.95);
+  border-bottom: 1px solid var(--line);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.brand {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-links {
+  display: flex;
+  gap: 1.25rem;
+  margin-left: auto;
+}
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.nav-links a:hover { color: var(--ink); text-decoration: underline; }
+.nav-cta {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.nav-cta:hover { background: var(--accent-dark); }
+
+/* Focus styles — visible keyboard focus throughout */
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+.kicker {
+  font-family: system-ui, sans-serif;
+  letter-spacing: 0.25em;
+  font-size: 0.8rem;
+  color: var(--accent-dark);
+}
+.hero h1 {
+  font-size: clamp(3rem, 9vw, 6.5rem);
+  line-height: 0.95;
+  margin: 1rem 0;
+  font-weight: 700;
+}
+.lede {
+  font-size: 1.25rem;
+  max-width: 560px;
+  color: #444;
+}
+.scroll-hint {
+  margin-top: 3rem;
+  font-family: system-ui, sans-serif;
+  letter-spacing: 0.2em;
+  font-size: 0.8rem;
+  color: var(--soft);
+  animation: bob 2s ease-in-out infinite;
+}
+@keyframes bob { 50% { transform: translateY(6px); } }
+
+/* Story panels — one idea per screen */
+.panel {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 2rem;
+  max-width: var(--max);
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.panel.visible { opacity: 1; transform: none; }
+.panel.dark {
+  background: var(--dark);
+  color: var(--dark-ink);
+  max-width: none;
+}
+.panel.dark > * {
+  max-width: var(--max);
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+.num {
+  font-family: system-ui, sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+}
+.panel h2 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.05;
+  margin: 0.75rem 0 1rem;
+}
+.panel p { max-width: 560px; font-size: 1.15rem; }
+.panel p + p { margin-top: 1rem; }
+
+/* Numbered process steps */
+.steps { list-style: none; margin-top: 1.5rem; counter-reset: step; }
+.steps li {
+  position: relative;
+  padding: 1rem 0 1rem 3.5rem;
+  border-top: 1px solid #333;
+  max-width: 640px;
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+.steps li::before {
+  counter-increment: step;
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0; top: 1rem;
+  font-family: system-ui, sans-serif;
+  font-weight: 700;
+  color: var(--accent);
+}
+.steps strong { color: var(--dark-ink); }
+
+/* Menu and hours tables */
+.menu {
+  width: 100%;
+  max-width: 640px;
+  margin-top: 2rem;
+  border-collapse: collapse;
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+}
+.menu + .menu { margin-top: 2.5rem; }
+.menu caption {
+  text-align: left;
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+.menu th, .menu td {
+  text-align: left;
+  padding: 0.65rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.menu th { color: var(--accent-dark); letter-spacing: 0.05em; font-size: 0.85rem; text-transform: uppercase; }
+.menu td:last-child, .menu th:last-child { text-align: right; white-space: nowrap; }
+.panel.dark .menu th, .panel.dark .menu td { border-bottom-color: #333; }
+.panel.dark .menu th { color: var(--accent); }
+
+/* Day timeline */
+.timeline { margin-top: 1.5rem; }
+.timeline > div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid #333;
+  max-width: 640px;
+}
+.timeline dt {
+  font-family: system-ui, sans-serif;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.timeline dd { font-size: 1.1rem; line-height: 1.55; }
+
+/* Call to action */
+.panel.cta { align-items: flex-start; }
+.button {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 1rem 2rem;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  font-family: system-ui, sans-serif;
+  font-weight: 600;
+  border-radius: 999px;
+}
+.button:hover { background: var(--accent-dark); }
+.fine {
+  margin-top: 1.5rem;
+  font-size: 0.95rem !important;
+  color: var(--muted);
+}
+
+/* Footer */
+footer {
+  padding: 2.5rem 2rem;
+  text-align: center;
+  color: var(--soft);
+  font-family: system-ui, sans-serif;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+footer p + p { margin-top: 0.35rem; }
+
+/* Small screens */
+@media (max-width: 700px) {
+  .nav { padding: 0.8rem 1rem; gap: 1rem; }
+  .nav-links { display: none; }
+  .nav-cta { margin-left: auto; }
+  .hero, .panel { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .timeline > div { grid-template-columns: 1fr; gap: 0.25rem; }
+  .menu { font-size: 0.9rem; }
+}
+
+/* Reduced motion: everything visible, no animation */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .panel { transition: none; opacity: 1; transform: none; }
+  .scroll-hint { animation: none; }
+}

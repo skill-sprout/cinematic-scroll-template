@@ -3,52 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Making It Real — Cinematic Scroll Template</title>
+<meta name="description" content="Golden Hour Bakery — a scroll-driven story template. One idea per screen, real copy, no frameworks.">
+<title>Golden Hour Bakery — Cinematic Scroll Template</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="progress" id="progress"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
-<header class="hero">
-  <p class="kicker">MAKING IT REAL · TEMPLATE</p>
-  <h1>The story<br>unfolds as<br>you scroll.</h1>
-  <p class="lede">A cinematic, scroll-driven landing page. Replace the words,
-  keep the motion. Built for creators, studios and brands with a story to tell.</p>
-  <p class="scroll-hint">Scroll ↓</p>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#top">Golden Hour Bakery</a>
+  <div class="nav-links">
+    <a href="#beginning">Our story</a>
+    <a href="#craft">The craft</a>
+    <a href="#menu">What we bake</a>
+    <a href="#day">A day here</a>
+    <a href="#visit">Visit us</a>
+  </div>
+  <a class="nav-cta" href="#order">Order ahead</a>
+</nav>
+
+<header class="hero" id="top">
+  <p class="kicker">GOLDEN HOUR BAKERY · MINNEAPOLIS, MINNESOTA</p>
+  <h1>Bread baked<br>slow, sold<br>before noon.</h1>
+  <p class="lede">A neighbourhood bakery that mixes its dough at 4 a.m., fires a
+  wood oven at dawn, and sells out most days by lunch. This is the story of
+  how a loaf gets from a sack of flour to your table — told one screen at a time.</p>
+  <p class="scroll-hint">Scroll to begin ↓</p>
 </header>
 
-<section class="panel" data-reveal>
-  <p class="num">01</p>
-  <h2>Big type, quiet layout</h2>
-  <p>One idea per screen. Nothing competes with the words. The page moves
-  slowly on purpose — the reader sets the pace, not the animation.</p>
+<main>
+<section class="panel" id="beginning" data-reveal>
+  <p class="num">01 · THE BEGINNING</p>
+  <h2>It started with one oven and a farmers market stall.</h2>
+  <p>In 2019, Mara Ellison baked twelve loaves in her home oven and carried
+  them to the Mill City Farmers Market in a laundry basket. They sold out in
+  forty minutes. The next week she brought twenty-four. By the end of that
+  summer, the stall had a queue before it opened, and a bakery with a real
+  wood-fired oven was no longer a daydream — it was the only way to keep up.</p>
+  <p>Golden Hour Bakery opened its doors on Nicollet Avenue in the spring of
+  2021. The oven came first; the chairs, the counter and the sign came later.
+  The queue came with it.</p>
 </section>
 
-<section class="panel dark" data-reveal>
-  <p class="num">02</p>
-  <h2>Dark chapters, light chapters</h2>
-  <p>Alternate light and dark sections to mark the beats of the story. The
-  contrast does the work of a scene change, without a single image.</p>
+<section class="panel dark" id="craft" data-reveal>
+  <p class="num">02 · THE CRAFT</p>
+  <h2>Forty-eight hours from flour to loaf.</h2>
+  <p>Nothing here is rushed, because sourdough cannot be rushed. Every loaf
+  follows the same four steps, every single day:</p>
+  <ol class="steps">
+    <li><strong>Mix.</strong> Stone-milled flour from a Minnesota farm, water,
+    salt and a starter that is seven years old. No commercial yeast.</li>
+    <li><strong>Rest.</strong> The dough ferments for 18 hours at room
+    temperature, building flavour while nobody is watching.</li>
+    <li><strong>Shape.</strong> Each loaf is shaped by hand, scored with a
+    blade, and left to prove in a linen basket.</li>
+    <li><strong>Bake.</strong> Into the wood-fired oven at 480°F. The crust
+    crackles as it cools — that sound means it worked.</li>
+  </ol>
 </section>
 
-<section class="panel" data-reveal>
-  <p class="num">03</p>
-  <h2>Motion that means something</h2>
-  <p>Panels fade and rise as they enter the viewport. The progress bar at the
-  top shows how far through the story the reader is. No parallax tricks, no
-  motion sickness — just arrival.</p>
+<section class="panel" id="menu" data-reveal>
+  <p class="num">03 · WHAT WE BAKE</p>
+  <h2>The daily loaf, and what goes with it.</h2>
+  <p>The menu is short on purpose. Five loaves, four pastries, one soup in
+  winter. When something sells out, it is gone until tomorrow.</p>
+  <table class="menu">
+    <caption>Loaves — baked every morning</caption>
+    <thead>
+      <tr><th scope="col">Loaf</th><th scope="col">What is in it</th><th scope="col">Price</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Country Sourdough</td><td>White and whole wheat, 48-hour ferment</td><td>$9</td></tr>
+      <tr><td>Seeded Rye</td><td>Rye flour, caraway, sunflower and flax seed</td><td>$10</td></tr>
+      <tr><td>Whole Wheat Honey</td><td>Whole wheat, local honey, toasted oats</td><td>$9</td></tr>
+      <tr><td>Olive &amp; Herb</td><td>Green olives, rosemary, thyme</td><td>$11</td></tr>
+      <tr><td>Walnut Raisin</td><td>Toasted walnuts, raisins, a little cinnamon</td><td>$11</td></tr>
+    </tbody>
+  </table>
+  <table class="menu">
+    <caption>Pastries — from 8 a.m. until they sell out</caption>
+    <thead>
+      <tr><th scope="col">Pastry</th><th scope="col">What is in it</th><th scope="col">Price</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Butter Croissant</td><td>Laminated dough, cultured butter</td><td>$4.50</td></tr>
+      <tr><td>Cardamom Bun</td><td>Cardamom sugar, pearl sugar</td><td>$5</td></tr>
+      <tr><td>Morning Bun</td><td>Cinnamon, orange zest, brown sugar</td><td>$5</td></tr>
+      <tr><td>Seasonal Galette</td><td>Whatever the market has this week</td><td>$6</td></tr>
+    </tbody>
+  </table>
 </section>
 
-<section class="panel cta" data-reveal>
-  <p class="num">04</p>
-  <h2>End with one action</h2>
-  <p>Every story ends with a single ask. Put yours here — one button, one
-  link, nothing else.</p>
-  <a class="button" href="#">Start your story →</a>
+<section class="panel dark" id="day" data-reveal>
+  <p class="num">04 · A DAY HERE</p>
+  <h2>The bakery runs on a clock you can set your watch by.</h2>
+  <dl class="timeline">
+    <div><dt>4:00 a.m.</dt><dd>The bakers arrive. Dough mixed yesterday comes out of
+    the cold room; the oven is lit.</dd></div>
+    <div><dt>6:00 a.m.</dt><dd>Loaves are shaped and scored. The first pastries go
+    into the oven and the smell reaches the street.</dd></div>
+    <div><dt>8:00 a.m.</dt><dd>Doors open. Coffee is on, the first bake comes out,
+    and the counter fills up.</dd></div>
+    <div><dt>11:30 a.m.</dt><dd>Most days, the last loaf is sold by now. What is
+    left goes to the neighbourhood food shelf at noon.</dd></div>
+    <div><dt>2:00 p.m.</dt><dd>Tomorrow's dough is mixed, the starter is fed, and
+    the oven cools for the night.</dd></div>
+  </dl>
 </section>
+
+<section class="panel" id="visit" data-reveal>
+  <p class="num">05 · VISIT US</p>
+  <h2>Come early. The good stuff goes first.</h2>
+  <p>Golden Hour Bakery, 214 Nicollet Avenue, Minneapolis, Minnesota 55401.
+  Two blocks from the farmers market, with a bench outside for anyone who
+  wants to eat their croissant while it is still warm.</p>
+  <table class="menu hours">
+    <caption>Opening hours</caption>
+    <thead>
+      <tr><th scope="col">Day</th><th scope="col">Hours</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Tuesday – Friday</td><td>8:00 a.m. – 2:00 p.m.</td></tr>
+      <tr><td>Saturday</td><td>8:00 a.m. – 3:00 p.m.</td></tr>
+      <tr><td>Sunday – Monday</td><td>Closed — the oven rests, so do we</td></tr>
+    </tbody>
+  </table>
+  <p>Call the shop at (612) 555-0148, or write to hello@goldenhourbakery.example.
+  Wholesale orders for cafés and restaurants are taken by email.</p>
+</section>
+
+<section class="panel cta" id="order" data-reveal>
+  <p class="num">06 · ORDER AHEAD</p>
+  <h2>Reserve tomorrow's loaf today.</h2>
+  <p>Order by 4 p.m. and your loaf is set aside with your name on it — no
+  queue, no sell-out. Whole loaves only; pastries are first come, first served.</p>
+  <a class="button" href="mailto:hello@goldenhourbakery.example?subject=Loaf%20order">Order a loaf →</a>
+  <p class="fine">Replace the email address, the address, the hours and the
+  menu with your own. The layout, the motion and the colours are yours to keep.</p>
+</section>
+</main>
 
 <footer>
-  <p>Making It Real — Cinematic Scroll Template · Replace all text and colours to make it yours.</p>
+  <p>Golden Hour Bakery — a demo site built with the Cinematic Scroll Template by Loop &amp; Lumen.</p>
+  <p>Template price $49. Replace all text, prices and colours to make it yours.</p>
 </footer>
 
 <script src="script.js"></script>
