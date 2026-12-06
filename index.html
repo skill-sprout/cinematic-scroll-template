@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="animatedwebs-verify" content="aw-verify-f075f166d8127e6bae5d0be1">
 <meta charset="utf-8">
+<meta name="animatedwebs-verify" content="aw-verify-f075f166d8127e6bae5d0be1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Golden Hour Bakery — a scroll-driven story template. One idea per screen, real copy, no frameworks.">
 <title>Golden Hour Bakery — Cinematic Scroll Template</title>
@@ -24,16 +24,22 @@
 </nav>
 
 <header class="hero" id="top">
-  <p class="kicker">GOLDEN HOUR BAKERY · MINNEAPOLIS, MINNESOTA</p>
-  <h1>Bread baked<br>slow, sold<br>before noon.</h1>
-  <p class="lede">A neighbourhood bakery that mixes its dough at 4 a.m., fires a
-  wood oven at dawn, and sells out most days by lunch. This is the story of
-  how a loaf gets from a sack of flour to your table — told one screen at a time.</p>
-  <p class="scroll-hint">Scroll to begin ↓</p>
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="kicker">GOLDEN HOUR BAKERY · MINNEAPOLIS, MINNESOTA</p>
+    <h1>Bread baked<br>slow, sold<br>before noon.</h1>
+    <p class="lede">A neighbourhood bakery that mixes its dough at 4 a.m., fires a
+    wood oven at dawn, and sells out most days by lunch. This is the story of
+    how a loaf gets from a sack of flour to your table — told one screen at a time.</p>
+    <p class="scroll-hint">Scroll to begin ↓</p>
+  </div>
 </header>
 
 <main>
 <section class="panel" id="beginning" data-reveal>
+  <div class="drift" data-speed="0.12" aria-hidden="true">
+    <svg viewBox="0 0 120 120" width="120" height="120"><g fill="none" stroke="#c8a24a" stroke-width="2" stroke-linecap="round"><path d="M60 110 V40"/><path d="M60 60 C40 50 32 34 34 18 C50 26 58 40 60 60Z"/><path d="M60 60 C80 50 88 34 86 18 C70 26 62 40 60 60Z"/><path d="M60 84 C46 78 38 66 40 54 C52 60 58 70 60 84Z"/><path d="M60 84 C74 78 82 66 80 54 C68 60 62 70 60 84Z"/></g></svg>
+  </div>
   <p class="num">01 · THE BEGINNING</p>
   <h2>It started with one oven and a farmers market stall.</h2>
   <p>In 2019, Mara Ellison baked twelve loaves in her home oven and carried
@@ -47,10 +53,14 @@
 </section>
 
 <section class="panel dark" id="craft" data-reveal>
+  <div class="drift" data-speed="0.2" aria-hidden="true">
+    <svg viewBox="0 0 200 120" width="200" height="120"><g fill="#c8a24a"><circle cx="20" cy="30" r="3"/><circle cx="60" cy="70" r="2"/><circle cx="110" cy="25" r="4"/><circle cx="150" cy="80" r="2.5"/><circle cx="180" cy="40" r="3"/><circle cx="90" cy="100" r="2"/><circle cx="35" cy="100" r="3.5"/></g></svg>
+  </div>
   <p class="num">02 · THE CRAFT</p>
   <h2>Forty-eight hours from flour to loaf.</h2>
   <p>Nothing here is rushed, because sourdough cannot be rushed. Every loaf
   follows the same four steps, every single day:</p>
+  <div class="steps-progress" aria-hidden="true"><span id="steps-fill"></span></div>
   <ol class="steps">
     <li><strong>Mix.</strong> Stone-milled flour from a Minnesota farm, water,
     salt and a starter that is seven years old. No commercial yeast.</li>
@@ -64,10 +74,14 @@
 </section>
 
 <section class="panel" id="menu" data-reveal>
+  <div class="drift" data-speed="0.08" aria-hidden="true">
+    <svg viewBox="0 0 120 120" width="120" height="120"><g fill="none" stroke="#c8a24a" stroke-width="2" stroke-linecap="round"><path d="M60 110 V40"/><path d="M60 60 C40 50 32 34 34 18 C50 26 58 40 60 60Z"/><path d="M60 60 C80 50 88 34 86 18 C70 26 62 40 60 60Z"/><path d="M60 84 C46 78 38 66 40 54 C52 60 58 70 60 84Z"/><path d="M60 84 C74 78 82 66 80 54 C68 60 62 70 60 84Z"/></g></svg>
+  </div>
   <p class="num">03 · WHAT WE BAKE</p>
   <h2>The daily loaf, and what goes with it.</h2>
   <p>The menu is short on purpose. Five loaves, four pastries, one soup in
   winter. When something sells out, it is gone until tomorrow.</p>
+  <div class="table-scroll">
   <table class="menu">
     <caption>Loaves — baked every morning</caption>
     <thead>
@@ -81,6 +95,8 @@
       <tr><td>Walnut Raisin</td><td>Toasted walnuts, raisins, a little cinnamon</td><td>$11</td></tr>
     </tbody>
   </table>
+  </div>
+  <div class="table-scroll">
   <table class="menu">
     <caption>Pastries — from 8 a.m. until they sell out</caption>
     <thead>
@@ -93,12 +109,81 @@
       <tr><td>Seasonal Galette</td><td>Whatever the market has this week</td><td>$6</td></tr>
     </tbody>
   </table>
+  </div>
+</section>
+
+<section class="panel" id="build" data-reveal>
+  <div class="drift" data-speed="0.15" aria-hidden="true">
+    <svg viewBox="0 0 200 120" width="200" height="120"><g fill="#c8a24a"><circle cx="20" cy="30" r="3"/><circle cx="60" cy="70" r="2"/><circle cx="110" cy="25" r="4"/><circle cx="150" cy="80" r="2.5"/><circle cx="180" cy="40" r="3"/><circle cx="90" cy="100" r="2"/><circle cx="35" cy="100" r="3.5"/></g></svg>
+  </div>
+  <p class="num">BUILD YOUR LOAF</p>
+  <h2>Build your loaf.</h2>
+  <p>Pick a loaf, a size and a few extras, then reserve it for pickup. The
+  price updates as you choose — nothing is charged here, your reservation
+  goes by email.</p>
+  <form class="config" id="config">
+    <fieldset class="config-group">
+      <legend>1 · Choose your loaf</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="loaf" value="Country Sourdough" data-price="9" checked><span class="choice-name">Country Sourdough</span><span class="choice-price">$9</span></label>
+        <label class="choice"><input type="radio" name="loaf" value="Seeded Rye" data-price="10"><span class="choice-name">Seeded Rye</span><span class="choice-price">$10</span></label>
+        <label class="choice"><input type="radio" name="loaf" value="Whole Wheat Honey" data-price="9"><span class="choice-name">Whole Wheat Honey</span><span class="choice-price">$9</span></label>
+        <label class="choice"><input type="radio" name="loaf" value="Olive &amp; Herb" data-price="11"><span class="choice-name">Olive &amp; Herb</span><span class="choice-price">$11</span></label>
+        <label class="choice"><input type="radio" name="loaf" value="Walnut Raisin" data-price="11"><span class="choice-name">Walnut Raisin</span><span class="choice-price">$11</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="config-group">
+      <legend>2 · Size</legend>
+      <div class="choices choices-row">
+        <label class="choice"><input type="radio" name="size" value="Half loaf" data-price="-2"><span class="choice-name">Half loaf</span><span class="choice-price">−$2</span></label>
+        <label class="choice"><input type="radio" name="size" value="Whole loaf" data-price="0" checked><span class="choice-name">Whole loaf</span><span class="choice-price">Included</span></label>
+        <label class="choice"><input type="radio" name="size" value="Double loaf" data-price="8"><span class="choice-name">Double loaf</span><span class="choice-price">+$8</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="config-group">
+      <legend>3 · Extras</legend>
+      <div class="choices choices-row">
+        <label class="choice"><input type="checkbox" name="addon" value="Extra seeds" data-price="1"><span class="choice-name">Extra seeds</span><span class="choice-price">+$1</span></label>
+        <label class="choice"><input type="checkbox" name="addon" value="Honey glaze" data-price="1.5"><span class="choice-name">Honey glaze</span><span class="choice-price">+$1.50</span></label>
+        <label class="choice"><input type="checkbox" name="addon" value="Gift wrap" data-price="2"><span class="choice-name">Gift wrap</span><span class="choice-price">+$2</span></label>
+      </div>
+    </fieldset>
+    <div class="config-row">
+      <div class="config-field">
+        <label for="pickup-day">4 · Pickup day</label>
+        <select id="pickup-day" name="day">
+          <option value="Tuesday">Tuesday</option>
+          <option value="Wednesday">Wednesday</option>
+          <option value="Thursday">Thursday</option>
+          <option value="Friday">Friday</option>
+          <option value="Saturday">Saturday</option>
+        </select>
+      </div>
+      <div class="config-field">
+        <label for="qty">Quantity</label>
+        <input type="number" id="qty" name="qty" min="1" max="10" step="1" value="1">
+      </div>
+    </div>
+    <div class="summary" aria-live="polite">
+      <h3>Your loaf</h3>
+      <dl class="summary-lines" id="summary-lines"></dl>
+      <p class="summary-total">Total <strong id="summary-total">$9.00</strong></p>
+      <a class="button summary-button" id="reserve-link" href="mailto:hello@goldenhourbakery.example?subject=Loaf%20reservation">Reserve this loaf →</a>
+      <p class="fine">Opens your email app with the order filled in. Order by
+      4 p.m. for next-day pickup.</p>
+    </div>
+  </form>
 </section>
 
 <section class="panel dark" id="day" data-reveal>
+  <div class="drift" data-speed="0.18" aria-hidden="true">
+    <svg viewBox="0 0 120 120" width="120" height="120"><g fill="none" stroke="#c8a24a" stroke-width="2" stroke-linecap="round"><path d="M60 110 V40"/><path d="M60 60 C40 50 32 34 34 18 C50 26 58 40 60 60Z"/><path d="M60 60 C80 50 88 34 86 18 C70 26 62 40 60 60Z"/><path d="M60 84 C46 78 38 66 40 54 C52 60 58 70 60 84Z"/><path d="M60 84 C74 78 82 66 80 54 C68 60 62 70 60 84Z"/></g></svg>
+  </div>
   <p class="num">04 · A DAY HERE</p>
   <h2>The bakery runs on a clock you can set your watch by.</h2>
-  <dl class="timeline">
+  <div class="timeline-wrap">
+  <div class="timeline-fill" aria-hidden="true"><span id="timeline-fill"></span></div>
+  <dl class="timeline" id="timeline">
     <div><dt>4:00 a.m.</dt><dd>The bakers arrive. Dough mixed yesterday comes out of
     the cold room; the oven is lit.</dd></div>
     <div><dt>6:00 a.m.</dt><dd>Loaves are shaped and scored. The first pastries go
@@ -110,14 +195,19 @@
     <div><dt>2:00 p.m.</dt><dd>Tomorrow's dough is mixed, the starter is fed, and
     the oven cools for the night.</dd></div>
   </dl>
+  </div>
 </section>
 
 <section class="panel" id="visit" data-reveal>
+  <div class="drift" data-speed="0.1" aria-hidden="true">
+    <svg viewBox="0 0 200 120" width="200" height="120"><g fill="#c8a24a"><circle cx="20" cy="30" r="3"/><circle cx="60" cy="70" r="2"/><circle cx="110" cy="25" r="4"/><circle cx="150" cy="80" r="2.5"/><circle cx="180" cy="40" r="3"/><circle cx="90" cy="100" r="2"/><circle cx="35" cy="100" r="3.5"/></g></svg>
+  </div>
   <p class="num">05 · VISIT US</p>
   <h2>Come early. The good stuff goes first.</h2>
   <p>Golden Hour Bakery, 214 Nicollet Avenue, Minneapolis, Minnesota 55401.
   Two blocks from the farmers market, with a bench outside for anyone who
   wants to eat their croissant while it is still warm.</p>
+  <div class="table-scroll">
   <table class="menu hours">
     <caption>Opening hours</caption>
     <thead>
@@ -129,6 +219,7 @@
       <tr><td>Sunday – Monday</td><td>Closed — the oven rests, so do we</td></tr>
     </tbody>
   </table>
+  </div>
   <p>Call the shop at (612) 555-0148, or write to hello@goldenhourbakery.example.
   Wholesale orders for cafés and restaurants are taken by email.</p>
 </section>

@@ -86,15 +86,45 @@ a:focus-visible, button:focus-visible {
   outline-offset: 3px;
 }
 
-/* Hero */
+/* Hero — canvas scene behind the copy */
 .hero {
+  position: relative;
+  overflow: hidden;
+  scroll-margin-top: 0;
+  min-height: 100vh;
+  padding: 0;
+  max-width: none;
+  margin: 0;
+}
+#hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* Soft warm wash over the whole hero so the type stays legible over the
+   drawn sky — a full-hero overlay, so there is no visible box edge. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 100% 90% at 50% 45%, rgba(250, 247, 242, 0.92), rgba(250, 247, 242, 0.65) 50%, rgba(250, 247, 242, 0.15) 75%, rgba(250, 247, 242, 0) 90%),
+    linear-gradient(to bottom, rgba(250, 247, 242, 0) 52%, rgba(250, 247, 242, 0.5) 76%, rgba(250, 247, 242, 0.85) 100%);
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 2rem;
   max-width: var(--max);
   margin: 0 auto;
+  padding: 2rem;
 }
 .kicker {
   font-family: system-ui, sans-serif;
@@ -112,19 +142,28 @@ a:focus-visible, button:focus-visible {
   font-size: 1.25rem;
   max-width: 560px;
   color: #444;
+  text-shadow: 0 0 14px rgba(250, 247, 242, 0.9), 0 1px 3px rgba(250, 247, 242, 0.85);
 }
 .scroll-hint {
   margin-top: 3rem;
   font-family: system-ui, sans-serif;
   letter-spacing: 0.2em;
   font-size: 0.8rem;
-  color: var(--soft);
+  color: #f6ead0;
+  background: rgba(20, 16, 10, 0.55);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  align-self: flex-start;
+  text-shadow: none;
   animation: bob 2s ease-in-out infinite;
 }
 @keyframes bob { 50% { transform: translateY(6px); } }
 
 /* Story panels — one idea per screen */
 .panel {
+  position: relative;
+  overflow: hidden;
+  scroll-margin-top: 70px;
   min-height: 80vh;
   display: flex;
   flex-direction: column;
@@ -136,6 +175,21 @@ a:focus-visible, button:focus-visible {
   transform: translateY(40px);
   transition: opacity 0.9s ease, transform 0.9s ease;
 }
+/* Parallax flour-dust / wheat shapes drift behind the panel copy */
+.panel > .drift {
+  position: absolute;
+  top: 8%;
+  right: 4%;
+  max-width: none;
+  width: auto;
+  margin: 0;
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+.panel.dark > .drift { left: 4%; right: auto; }
+.panel > :not(.drift) { position: relative; z-index: 1; }
 .panel.visible { opacity: 1; transform: none; }
 .panel.dark {
   background: var(--dark);
@@ -163,6 +217,20 @@ a:focus-visible, button:focus-visible {
 .panel p + p { margin-top: 1rem; }
 
 /* Numbered process steps */
+.steps-progress {
+  height: 3px;
+  background: #333;
+  max-width: 640px;
+  margin-top: 1.5rem;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.steps-progress span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+}
 .steps { list-style: none; margin-top: 1.5rem; counter-reset: step; }
 .steps li {
   position: relative;
@@ -183,7 +251,8 @@ a:focus-visible, button:focus-visible {
 }
 .steps strong { color: var(--dark-ink); }
 
-/* Menu and hours tables */
+/* Menu and hours tables — wrapper scrolls on narrow screens */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .menu {
   width: 100%;
   max-width: 640px;
@@ -211,8 +280,23 @@ a:focus-visible, button:focus-visible {
 .panel.dark .menu th, .panel.dark .menu td { border-bottom-color: #333; }
 .panel.dark .menu th { color: var(--accent); }
 
-/* Day timeline */
-.timeline { margin-top: 1.5rem; }
+/* Day timeline — entries light up as you scroll; fill line grows */
+.timeline-wrap { position: relative; max-width: 640px; margin-top: 1.5rem; }
+.timeline-fill {
+  position: absolute;
+  top: 0; bottom: 0; left: -1.25rem;
+  width: 3px;
+  background: #333;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.timeline-fill span {
+  display: block;
+  width: 100%;
+  height: 0;
+  background: var(--accent);
+}
+.timeline { margin-top: 0; }
 .timeline > div {
   display: grid;
   grid-template-columns: 7rem 1fr;
@@ -221,6 +305,9 @@ a:focus-visible, button:focus-visible {
   border-top: 1px solid #333;
   max-width: 640px;
 }
+.timeline dd { opacity: 0.55; transition: opacity 0.6s ease; }
+.timeline > div.lit dd { opacity: 1; }
+.timeline > div.lit dt { color: #e8c979; }
 .timeline dt {
   font-family: system-ui, sans-serif;
   font-weight: 700;
@@ -228,6 +315,98 @@ a:focus-visible, button:focus-visible {
   white-space: nowrap;
 }
 .timeline dd { font-size: 1.1rem; line-height: 1.55; }
+
+/* Build-your-loaf configurator */
+.config { margin-top: 2rem; max-width: 640px; font-family: system-ui, sans-serif; }
+.config-group {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.25rem 1.25rem;
+  margin-bottom: 1rem;
+  background: #fff;
+}
+.config-group legend {
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 0 0.5rem;
+}
+.choices {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+.choices-row { grid-template-columns: repeat(3, 1fr); }
+.choices-row .choice { gap: 0.45rem; padding-left: 0.7rem; padding-right: 0.7rem; }
+.choices-row .choice-name { white-space: nowrap; }
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--bg);
+}
+.choice:hover { border-color: var(--accent); }
+.choice:has(input:checked) {
+  border-color: var(--accent-dark);
+  background: #f6ecd2;
+  box-shadow: 0 0 0 1px var(--accent-dark);
+}
+.choice input { accent-color: var(--accent-dark); flex: none; width: 1.1rem; height: 1.1rem; }
+.choice-name { flex: 1; font-size: 0.95rem; }
+.choice-price { font-weight: 700; font-size: 0.95rem; color: var(--accent-dark); white-space: nowrap; }
+.config-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.config-field label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+}
+.config-field select,
+.config-field input[type="number"] {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  font: inherit;
+  font-size: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+.summary {
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  background: #fff;
+}
+.summary h3 {
+  font-family: Georgia, serif;
+  font-size: 1.3rem;
+  margin-bottom: 0.75rem;
+}
+.summary-lines { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1rem; font-size: 0.95rem; }
+.summary-lines dt { color: var(--muted); }
+.summary-lines dd { text-align: right; font-weight: 600; white-space: nowrap; }
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid var(--line);
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  font-size: 1.1rem;
+}
+.summary-total strong { font-size: 1.4rem; }
+.summary-button { margin-top: 1.25rem; }
+.summary .fine { margin-top: 1rem; }
 
 /* Call to action */
 .panel.cta { align-items: flex-start; }
@@ -261,13 +440,23 @@ footer {
 footer p + p { margin-top: 0.35rem; }
 
 /* Small screens */
-@media (max-width: 700px) {
-  .nav { padding: 0.8rem 1rem; gap: 1rem; }
+@media (max-width: 900px) {
   .nav-links { display: none; }
   .nav-cta { margin-left: auto; }
-  .hero, .panel { padding-left: 1.25rem; padding-right: 1.25rem; }
+}
+@media (max-width: 700px) {
+  .nav { padding: 0.8rem 1rem; gap: 1rem; }
+  .panel { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .hero-inner { padding: 1.25rem; }
+  .hero h1 { font-size: clamp(2.5rem, 12vw, 3.5rem); }
+  .lede { font-size: 1.1rem; }
   .timeline > div { grid-template-columns: 1fr; gap: 0.25rem; }
-  .menu { font-size: 0.9rem; }
+  .timeline-fill { left: -0.75rem; }
+  .menu { font-size: 0.9rem; min-width: 520px; }
+  .table-scroll { margin-left: -1.25rem; margin-right: -1.25rem; padding-left: 1.25rem; padding-right: 1.25rem; }
+  .choices-row { grid-template-columns: 1fr; }
+  .config-row { grid-template-columns: 1fr; }
+  .panel > .drift { opacity: 0.3; }
 }
 
 /* Reduced motion: everything visible, no animation */
